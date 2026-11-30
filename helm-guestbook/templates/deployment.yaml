@@ -24,22 +24,10 @@ spec:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          
-          # --- ADDED: Load ConfigMap as Environment Variables ---
-          envFrom:
-            - configMapRef:
-                name: {{ template "helm-guestbook.fullname" . }}-config
-          
           ports:
             - name: http
               containerPort: {{ .Values.containerPort }}
-              protocol: TCP
-          
-          # --- ADDED: Mount ConfigMap as a Volume ---
-          volumeMounts:
-            - name: config-volume
-              mountPath: /app/config
-              
+              protocol: TCP    
           livenessProbe:
             httpGet:
               path: /
@@ -50,13 +38,6 @@ spec:
               port: http
           resources:
 {{ toYaml .Values.resources | indent 12 }}
-
-      # --- ADDED: Define the ConfigMap Volume for the Pod ---
-      volumes:
-        - name: config-volume
-          configMap:
-            name: {{ template "helm-guestbook.fullname" . }}-config
-
     {{- with .Values.nodeSelector }}
       nodeSelector:
 {{ toYaml . | indent 8 }}
