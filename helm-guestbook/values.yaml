@@ -43,6 +43,11 @@ resources:
   #  memory: 128Mi
 
 nodeSelector: {}
+environment: "production"
+
+appConfig:
+  uiColor: "green"
+  maxGuests: 500
 
 tolerations: []
 
